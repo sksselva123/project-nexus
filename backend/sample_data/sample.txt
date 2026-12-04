@@ -1,0 +1,7 @@
+PROJECT NEXUS — Sample Document
+
+Project Nexus is an autonomous AI agent platform. It takes a goal from the user, plans the work, and runs specialist agents to research, plan, write, analyse and verify the result.
+
+The platform is designed to work without paid API keys. When no local language model is available, it falls back to a deterministic demo mode so every feature still works end to end.
+
+Key ideas: autonomous planning, multi-agent collaboration, human approval for sensitive actions, and clear reports in markdown, text and PDF formats.
