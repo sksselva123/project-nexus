@@ -1,0 +1,8 @@
+fastapi==0.115.12
+uvicorn[standard]
+python-multipart
+PyJWT
+pypdf
+reportlab
+pytest
+httpx==0.28.1
