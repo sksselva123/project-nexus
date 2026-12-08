@@ -1,4 +1,8 @@
-const API_BASE = ''
+// Base URL of the FastAPI backend. Locally Vite proxies /api to
+// localhost:8000 (see vite.config.js), so this stays empty. On Vercel the
+// frontend and backend are separate projects, so set
+// VITE_API_URL=https://<your-backend>.vercel.app in the frontend project.
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
 
 function getToken() {
   return localStorage.getItem('nexus_token')
@@ -128,7 +132,7 @@ export async function listReports() {
 }
 export async function downloadReport(id) {
   const token = getToken()
-  const res = await fetch(`/api/reports/${id}/download`, {
+  const res = await fetch(`${API_BASE}/api/reports/${id}/download`, {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
   })
   if (!res.ok) throw new Error(`Download failed (${res.status})`)
@@ -137,7 +141,7 @@ export async function downloadReport(id) {
 }
 export async function downloadFile(id) {
   const token = getToken()
-  const res = await fetch(`/api/files/${id}/download`, {
+  const res = await fetch(`${API_BASE}/api/files/${id}/download`, {
     headers: token ? { Authorization: `Bearer ${token}` } : {},
   })
   if (!res.ok) throw new Error(`Download failed (${res.status})`)

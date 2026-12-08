@@ -1,0 +1,20 @@
+[project]
+name = "project-nexus-backend"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.115.12",
+    "uvicorn[standard]",
+    "python-multipart",
+    "PyJWT",
+    "pypdf",
+    "reportlab",
+    "httpx==0.28.1",
+]
+
+# Vercel Python runtime: points Vercel at the FastAPI instance in
+# backend/app/main.py when this project is imported with Root Directory
+# set to `backend`. Vercel detects the ASGI app automatically — no
+# Mangum or other adapter is needed.
+[tool.vercel]
+entrypoint = "app.main:app"
