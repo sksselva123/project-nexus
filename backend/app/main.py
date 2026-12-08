@@ -44,7 +44,8 @@ except ImportError:  # pragma: no cover - direct-module fallback
                        read_document, summarize_text)
 
 BASE_DIR = Path(__file__).resolve().parent.parent  # backend/
-UPLOADS_DIR = BASE_DIR / "uploads"
+# On Vercel serverless only /tmp is writable; set NEXUS_UPLOADS_DIR=/tmp/nexus-uploads there.
+UPLOADS_DIR = Path(os.environ.get("NEXUS_UPLOADS_DIR") or (BASE_DIR / "uploads"))
 ALLOWED_EXTS = {".txt", ".md", ".csv", ".pdf"}
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
 SENSITIVE_KEYWORDS = ("write", "delete", "external", "share")

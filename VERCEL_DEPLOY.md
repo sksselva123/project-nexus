@@ -16,6 +16,10 @@ FastAPI app lives.
 - Environment variables (Project Settings → Environment Variables):
   - `NEXUS_DB_PATH=/tmp/nexus.db` — SQLite must live in `/tmp` on
     Vercel; the file system elsewhere is read-only.
+- `NEXUS_OUTPUTS_DIR=/tmp/nexus-outputs` and
+  `NEXUS_UPLOADS_DIR=/tmp/nexus-uploads` — report and upload files
+  also need `/tmp`, otherwise a task run crashes with a read-only
+  file-system error when it tries to save its report.
   - `JWT_SECRET=<a long random string>` — do **not** leave the
     `dev-secret-change-me` default on a public link.
 - Deploy, then open `https://<backend>.vercel.app/api/health` — it

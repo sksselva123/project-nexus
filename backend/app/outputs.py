@@ -6,7 +6,8 @@ import re
 from pathlib import Path
 
 _BASE_DIR = Path(__file__).resolve().parent.parent  # backend/
-OUTPUTS_DIR = _BASE_DIR / "outputs"
+# On Vercel serverless only /tmp is writable; set NEXUS_OUTPUTS_DIR=/tmp/nexus-outputs there.
+OUTPUTS_DIR = Path(os.environ.get("NEXUS_OUTPUTS_DIR") or (_BASE_DIR / "outputs"))
 
 
 def _safe_name(title: str) -> str:
